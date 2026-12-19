@@ -1,0 +1,14 @@
+{
+    "document_id": "3364_claude3.5sonnet",
+    "provider_id": "Provider_1",
+    "original_sentence": "Traditional agriculture, with its vast land requirements and vulnerability to climate change, is increasingly struggling to meet the demands of our burgeoning population.",
+    "watermarked_sentence": "The traditional agriculture sector is facing significant pressure due to the growing demands of a rising population, as climate change takes its toll on the sector's vast land requirements.",
+    "embedding_shape": [
+        768
+    ],
+    "bucket": "010000100111011010100011110001110001110000111110100100010011000000010011101101000010110010101000",
+    "score": 0.05545307695865631,
+    "total_rounds": 6,
+    "accepted_rounds": 3,
+    "rejected_rounds": 3
+}

@@ -1,0 +1,14 @@
+{
+    "document_id": "0516_claude3.5sonnet",
+    "provider_id": "Provider_2",
+    "original_sentence": "However, in recent years, this historic farm has undergone a remarkable transformation, embracing cutting-edge technology and becoming a shining example of how smart farming innovations are revolutionizing the agricultural landscape.",
+    "watermarked_sentence": "In recent years, this historic farm has undergone a remarkable transformation, as it has adopted cutting-edge technology, exemplifying how smart farming innovations are revolutionizing the agricultural landscape.",
+    "embedding_shape": [
+        768
+    ],
+    "bucket": "110000001111000011000011110000101111110010001110010011000000000010101011000101000010010100101100",
+    "score": 0.10112827271223068,
+    "total_rounds": 6,
+    "accepted_rounds": 1,
+    "rejected_rounds": 5
+}

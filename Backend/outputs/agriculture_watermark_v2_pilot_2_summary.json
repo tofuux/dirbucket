@@ -1,0 +1,14 @@
+{
+    "document_id": "2240_claude3.5sonnet",
+    "provider_id": "Provider_1",
+    "original_sentence": "At the heart of this struggle lies a contentious tool that has revolutionized farming while simultaneously posing significant risks to our ecosystem: pesticides.",
+    "watermarked_sentence": "Pesticides, the contentious tool at the heart of this struggle, have revolutionized farming while simultaneously posing significant risks to our ecosystem.",
+    "embedding_shape": [
+        768
+    ],
+    "bucket": "110000111001000000101111110001101111010110100110110001110100100101101111000111000000110000000100",
+    "score": 0.07999308407306671,
+    "total_rounds": 6,
+    "accepted_rounds": 1,
+    "rejected_rounds": 5
+}

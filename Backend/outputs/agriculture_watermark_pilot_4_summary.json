@@ -1,0 +1,14 @@
+{
+    "document_id": "3287_claude3.5sonnet",
+    "provider_id": "Provider_2",
+    "original_sentence": "This movement, intertwined with the popular farm-to-table philosophy, is not just a nostalgic nod to the past but a forward-thinking approach to sustainable and ethical food systems.",
+    "watermarked_sentence": "This movement, born from the farm-to-table philosophy, is a forward-thinking approach to sustainable and ethical food systems, one that eschews nostalgia for a visionary strategy for the future.",
+    "embedding_shape": [
+        768
+    ],
+    "bucket": "010001011111000111100010110000101101010110111100100011001001000110110111100111111000000100001100",
+    "score": 0.10954028367996216,
+    "total_rounds": 6,
+    "accepted_rounds": 1,
+    "rejected_rounds": 5
+}

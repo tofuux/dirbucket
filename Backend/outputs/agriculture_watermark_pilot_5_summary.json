@@ -1,0 +1,14 @@
+{
+    "document_id": "2038_claude3.5sonnet",
+    "provider_id": "Provider_3",
+    "original_sentence": "The once-bustling soundscape of chirping birds and buzzing insects has grown eerily quiet over the years.",
+    "watermarked_sentence": "The soundscape that was once filled with the chirping of birds and the buzzing of insects has become desolately quiet over the years.",
+    "embedding_shape": [
+        768
+    ],
+    "bucket": "011011110010101101001011011100100111111111100010101011111100110111100101001101101110100010100100",
+    "score": 0.03135313838720322,
+    "total_rounds": 6,
+    "accepted_rounds": 1,
+    "rejected_rounds": 5
+}

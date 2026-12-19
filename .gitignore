@@ -1,0 +1,44 @@
+﻿# Python environments
+.venv/
+venv/
+env/
+Backend/.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Node dependencies and builds
+node_modules/
+dist/
+build/
+.output/
+.tanstack/
+.vite/
+
+# Secrets
+.env
+.env.*
+**/.env
+**/.env.*
+**/provider_secret_keys.json
+
+# Generated research artifacts
+*.pkl
+*.npy
+*.faiss
+*.parquet
+
+# Temporary files
+*.log
+typescript-errors.txt
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Previous frontend Git metadata
+**/.git-frontend-backup/

@@ -1,0 +1,59 @@
+{
+    "experiment": "FARAD V2 watermarking",
+    "pilot_count": 2,
+    "passed": 2,
+    "requiring_review": 0,
+    "mean_directional_gain": 0.06896828184835613,
+    "mean_semantic_similarity": 0.9412335753440857,
+    "evaluation_criteria": {
+        "positive_directional_gain": true,
+        "minimum_semantic_similarity": 0.85,
+        "independent_embedding_match": true,
+        "independent_bucket_match": true,
+        "independent_score_match": true
+    },
+    "pilots": [
+        {
+            "pilot": 1,
+            "document_id": "3364_claude3.5sonnet",
+            "provider_id": "Provider_1",
+            "original_sentence": "Traditional agriculture, with its vast land requirements and vulnerability to climate change, is increasingly struggling to meet the demands of our burgeoning population.",
+            "watermarked_sentence": "The traditional agriculture sector is facing significant pressure due to the growing demands of a rising population, as climate change takes its toll on the sector's vast land requirements.",
+            "original_score": -0.0018016579560935497,
+            "watermark_score": 0.05545307695865631,
+            "directional_gain": 0.057254772167652845,
+            "semantic_similarity": 0.9021298885345459,
+            "accepted_rounds": 3,
+            "rejected_rounds": 3,
+            "checks": {
+                "positive_directional_gain": true,
+                "semantic_similarity_threshold": true,
+                "embedding_integrity": true,
+                "bucket_integrity": true,
+                "score_integrity": true
+            },
+            "evaluation": "PASSED"
+        },
+        {
+            "pilot": 2,
+            "document_id": "2240_claude3.5sonnet",
+            "provider_id": "Provider_1",
+            "original_sentence": "At the heart of this struggle lies a contentious tool that has revolutionized farming while simultaneously posing significant risks to our ecosystem: pesticides.",
+            "watermarked_sentence": "Pesticides, the contentious tool at the heart of this struggle, have revolutionized farming while simultaneously posing significant risks to our ecosystem.",
+            "original_score": -0.0006887074559926987,
+            "watermark_score": 0.07999308407306671,
+            "directional_gain": 0.08068179152905941,
+            "semantic_similarity": 0.9803372621536255,
+            "accepted_rounds": 1,
+            "rejected_rounds": 5,
+            "checks": {
+                "positive_directional_gain": true,
+                "semantic_similarity_threshold": true,
+                "embedding_integrity": true,
+                "bucket_integrity": true,
+                "score_integrity": true
+            },
+            "evaluation": "PASSED"
+        }
+    ]
+}

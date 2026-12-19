@@ -1,0 +1,61 @@
+{
+    "project": "DirBucket / FARAD",
+    "evaluation": "Paired V1 vs V2 watermarking comparison",
+    "evaluation_date_utc": "2026-12-13T10:10:27.282873+00:00",
+    "pilot_count": 2,
+    "artifact_integrity": {
+        "checks": 8,
+        "passed": 8,
+        "overall": true
+    },
+    "pilots": {
+        "Pilot 1": {
+            "original_score": -0.0018016831018030643,
+            "v1": {
+                "watermark_score": 0.0665360540151596,
+                "directional_gain": 0.06833773711696267,
+                "semantic_similarity": 0.8863347768783569,
+                "score_integrity": true,
+                "bucket_integrity": true
+            },
+            "v2": {
+                "watermark_score": 0.05545307695865631,
+                "directional_gain": 0.057254760060459375,
+                "semantic_similarity": 0.902130126953125,
+                "score_integrity": true,
+                "bucket_integrity": true
+            },
+            "v2_minus_v1": {
+                "directional_gain": -0.011082977056503296,
+                "semantic_similarity": 0.015795350074768066
+            }
+        },
+        "Pilot 2": {
+            "original_score": -0.0006887074559926987,
+            "v1": {
+                "watermark_score": 0.024138223379850388,
+                "directional_gain": 0.024826930835843086,
+                "semantic_similarity": 0.9271048307418823,
+                "score_integrity": true,
+                "bucket_integrity": true
+            },
+            "v2": {
+                "watermark_score": 0.07999308407306671,
+                "directional_gain": 0.08068179152905941,
+                "semantic_similarity": 0.9803372621536255,
+                "score_integrity": true,
+                "bucket_integrity": true
+            },
+            "v2_minus_v1": {
+                "directional_gain": 0.055854860693216324,
+                "semantic_similarity": 0.053232431411743164
+            }
+        }
+    },
+    "conclusion": {
+        "artifact_integrity": "All four artifacts independently verified",
+        "semantic_similarity": "V2 achieved higher similarity in both paired pilots",
+        "directional_gain": "V2 improved Pilot 2 but not Pilot 1",
+        "generalization": "Not established; only two paired documents were evaluated"
+    }
+}

@@ -1,0 +1,30 @@
+[
+    {
+        "pilot": 1,
+        "document_id": "3364_claude3.5sonnet",
+        "provider_id": "Provider_1",
+        "original_score": -0.0018016579560935497,
+        "recomputed_score": 0.055453114211559296,
+        "stored_score": 0.05545307695865631,
+        "directional_gain": 0.057254772167652845,
+        "semantic_similarity": 0.9021298885345459,
+        "embedding_matches": true,
+        "bucket_matches": true,
+        "score_matches": true,
+        "verification": "PASSED"
+    },
+    {
+        "pilot": 2,
+        "document_id": "2240_claude3.5sonnet",
+        "provider_id": "Provider_1",
+        "original_score": -0.0006887074559926987,
+        "recomputed_score": 0.07999308407306671,
+        "stored_score": 0.07999308407306671,
+        "directional_gain": 0.08068179152905941,
+        "semantic_similarity": 0.9803372621536255,
+        "embedding_matches": true,
+        "bucket_matches": true,
+        "score_matches": true,
+        "verification": "PASSED"
+    }
+]
