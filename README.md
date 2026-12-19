@@ -1,0 +1,474 @@
+\# DirBucket — AI Document Intelligence \& Provenance Auditing
+
+
+
+DirBucket is an experimental AI-powered document intelligence and content provenance auditing system. It combines Retrieval-Augmented Generation (RAG), semantic similarity analysis, and SimHash-based watermark experiments to investigate document retrieval and source attribution across multiple AI-generated content providers.
+
+
+
+\## Features
+
+
+
+\### 1. Document Retrieval and RAG
+
+\- Semantic document retrieval using Sentence Transformers.
+
+\- 768-dimensional document embeddings.
+
+\- FAISS-based similarity search.
+
+\- Context-aware answer generation using a locally hosted LLM through Ollama.
+
+\- Source references accompanying generated answers.
+
+
+
+\### 2. Semantic Attribution Analysis
+
+\- Sliding-window analysis of document content.
+
+\- Semantic comparison between query content and indexed source windows.
+
+\- Provider-associated similarity analysis.
+
+\- Attribution results with source references and similarity scores.
+
+
+
+\### 3. Watermark Analysis
+
+\- SimHash-based semantic fingerprinting experiments.
+
+\- Random projection-based fingerprint generation.
+
+\- Provider-associated secret-key scoring.
+
+\- Experimental watermark evaluation and reporting.
+
+
+
+\## System Architecture
+
+
+
+```text
+
+&#x20;                USER
+
+&#x20;                  |
+
+&#x20;                  v
+
+&#x20;         React Frontend
+
+&#x20;         (TanStack Start)
+
+&#x20;                  |
+
+&#x20;                  v
+
+&#x20;            FastAPI Backend
+
+&#x20;                  |
+
+&#x20;         +--------+--------+
+
+&#x20;         |        |        |
+
+&#x20;         v        v        v
+
+&#x20;      Retrieval Attribution Watermark
+
+&#x20;         |        |        |
+
+&#x20;         v        v        v
+
+&#x20;        FAISS   Semantic   SimHash
+
+&#x20;        Index   Analysis   Scoring
+
+&#x20;         |
+
+&#x20;         v
+
+&#x20;     Sentence Transformers
+
+&#x20;         |
+
+&#x20;         v
+
+&#x20;      Ollama LLM
+
+&#x20;         |
+
+&#x20;         v
+
+&#x20;    Generated Response
+
+```
+
+
+
+\## Technology Stack
+
+
+
+| Component | Technology |
+
+|---|---|
+
+| Frontend | React, TypeScript |
+
+| Frontend framework | TanStack Start |
+
+| Build tooling | Vite |
+
+| Styling | Tailwind CSS |
+
+| Backend | Python, FastAPI |
+
+| Embeddings | Sentence Transformers |
+
+| Embedding model | all-mpnet-base-v2 |
+
+| Vector search | FAISS |
+
+| Data processing | NumPy, Pandas, PyArrow |
+
+| Fingerprinting | SimHash |
+
+| LLM inference | Ollama |
+
+| Version control | Git, GitHub |
+
+
+
+\## Repository Structure
+
+
+
+```text
+
+Dir\_Bucket/
+
+│
+
+├── Backend/
+
+│   ├── farad/
+
+│   ├── farad\_api/
+
+│   ├── outputs/
+
+│   ├── main.ipynb
+
+│   ├── main copy.ipynb
+
+│   └── requirements.txt
+
+│
+
+├── Frontend/
+
+│   ├── src/
+
+│   ├── public/
+
+│   └── package.json
+
+│
+
+├── farad-ui-reference/
+
+│   ├── src/
+
+│   ├── package.json
+
+│   └── vite.config.ts
+
+│
+
+├── .github/
+
+├── .gitignore
+
+└── README.md
+
+```
+
+
+
+\## Local Installation
+
+
+
+\### Prerequisites
+
+
+
+\- Python 3.13
+
+\- Bun
+
+\- Git
+
+\- Ollama (for local LLM inference)
+
+
+
+\### 1. Clone the repository
+
+
+
+```bash
+
+git clone https://github.com/tofuux/dirbucket.git
+
+cd dirbucket
+
+```
+
+
+
+\### 2. Set up the Python backend
+
+
+
+Create and activate a virtual environment:
+
+
+
+\*\*Windows PowerShell\*\*
+
+
+
+```powershell
+
+python -m venv .venv
+
+.\\.venv\\Scripts\\Activate.ps1
+
+```
+
+
+
+Install backend dependencies:
+
+
+
+```powershell
+
+pip install -r Backend/requirements.txt
+
+```
+
+
+
+Start the backend:
+
+
+
+```powershell
+
+python -m uvicorn farad\_api.api:app --app-dir Backend --host 127.0.0.1 --port 8000
+
+```
+
+
+
+Backend API documentation:
+
+
+
+http://127.0.0.1:8000/docs
+
+
+
+\### 3. Set up the frontend
+
+
+
+Open a second terminal:
+
+
+
+```powershell
+
+cd farad-ui-reference
+
+bun install
+
+bun run dev -- --port 8081
+
+```
+
+
+
+Open the application:
+
+
+
+http://localhost:8081
+
+
+
+\### 4. Configure Ollama
+
+
+
+Install Ollama and download the model:
+
+
+
+```bash
+
+ollama pull llama3.2
+
+```
+
+
+
+Ensure Ollama is running locally before using LLM-powered functionality.
+
+
+
+Default local Ollama endpoint:
+
+
+
+```text
+
+http://localhost:11434
+
+```
+
+
+
+\## Backend API Endpoints
+
+
+
+| Method | Endpoint | Purpose |
+
+|---|---|---|
+
+| GET | `/` | Backend root |
+
+| GET | `/health` | Service and artifact health |
+
+| POST | `/api/retrieve` | Semantic retrieval and RAG |
+
+| POST | `/api/attribute` | Semantic attribution analysis |
+
+| POST | `/api/watermark/score` | Watermark scoring |
+
+
+
+Interactive API documentation is available through FastAPI Swagger UI at `/docs`.
+
+
+
+\## Research Methodology
+
+
+
+\### Semantic Retrieval
+
+
+
+Documents are represented using dense embeddings generated by Sentence Transformers. FAISS performs similarity-based retrieval over the indexed document representations.
+
+
+
+\### Sliding-Window Attribution
+
+
+
+Document content is divided into overlapping windows to enable finer-grained semantic comparison. The experimental pipeline uses a 28-word window with a stride of 14 words.
+
+
+
+\### SimHash Fingerprinting
+
+
+
+A random projection matrix maps embedding representations into a 96-bit fingerprint. Provider-associated scoring is used to investigate directional similarity patterns.
+
+
+
+\## Research Limitations
+
+
+
+DirBucket is an experimental research prototype, not a validated authorship detector.
+
+
+
+\- Semantic similarity does not establish authorship.
+
+\- Attribution scores require further calibration and independent evaluation.
+
+\- Watermark scores are experimental and should not be interpreted as proof of content origin.
+
+\- Results depend on the underlying corpus, model and indexing artifacts.
+
+
+
+\## Generated Artifacts and Sensitive Files
+
+
+
+Large generated artifacts, local environment files, private keys, and model/index files are excluded from Git using `.gitignore`.
+
+
+
+These may include:
+
+
+
+\- FAISS indexes (`.faiss`)
+
+\- Embedding matrices (`.npy`)
+
+\- Parquet datasets (`.parquet`)
+
+\- Experimental result files (`.pkl`)
+
+\- Provider secret keys
+
+\- Environment variables and local configuration
+
+
+
+The required artifacts must be generated or restored separately before running workflows that depend on them. Never commit private provider keys or credentials.
+
+
+
+\## Future Improvements
+
+
+
+\- Improve attribution accuracy through independent evaluation.
+
+\- Calibrate watermark detection thresholds.
+
+\- Expand multi-provider provenance experiments.
+
+\- Improve retrieval evaluation and source traceability.
+
+\- Support scalable artifact management and deployment.
+
+
+
+\## Author
+
+
+
+\*\*DirBucket — AI Document Intelligence \& Provenance Auditing\*\*
+
+
+
+Repository: https://github.com/tofuux/dirbucket
+
